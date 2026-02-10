@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Advisory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            color: #e6e6e6;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .header h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #b8860b, transparent);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+            margin-bottom: 60px;
+        }
+        
+        .warning-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .warning-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #b8860b, #daa520, #ffd700, #daa520, #b8860b);
+        }
+        
+        .warning-icon {
+            font-size: 3.5rem;
+            color: #daa520;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.8; transform: scale(1); }
+        }
+        
+        .warning-message {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            line-height: 1.4;
+            color: #f8f8f8;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .warning-message:before, .warning-message:after {
+            content: "“";
+            font-size: 5rem;
+            color: rgba(218, 165, 32, 0.3);
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-family: serif;
+        }
+        
+        .warning-message:after {
+            content: "”";
+            left: auto;
+            right: 10px;
+            top: auto;
+            bottom: -40px;
+        }
+        
+        .warning-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .guidelines {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+        }
+        
+        .guideline-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            width: 280px;
+            transition: transform 0.3s, background 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .guideline-box:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(218, 165, 32, 0.3);
+        }
+        
+        .guideline-icon {
+            font-size: 2rem;
+            color: #daa520;
+            margin-bottom: 15px;
+        }
+        
+        .guideline-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #e6e6e6;
+        }
+        
+        .guideline-box p {
+            font-size: 0.95rem;
+            color: #b0b0b0;
+            font-weight: 300;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(218, 165, 32, 0.1);
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-top: 15px;
+            color: #daa520;
+            font-weight: 600;
+        }
+        
+        .security-badge i {
+            margin-right: 8px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .warning-message {
+                font-size: 1.8rem;
+            }
+            
+            .warning-card {
+                padding: 30px 20px;
+            }
+            
+            .guideline-box {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .warning-message {
+                font-size: 1.5rem;
+            }
+            
+            .warning-icon {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- <div class="container">
+        <header class="header">
+            <h1>Security Advisory</h1>
+            <p>A critical reminder about digital safety and responsible scanning practices</p>
+        </header> -->
+        
+        <main class="main-content">
+            <div class="warning-card">
+                <div class="warning-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                
+                <div class="warning-message">
+                    I JUST ASKED EVERYONE NOT TO SCAN ANYTHING WITHOUT KNOWING
+                </div>
+                
+                <p class="warning-subtitle">
+                    Unauthorized scanning of QR codes, barcodes, or digital content can expose you to security threats, malware, and data theft. Always verify the source before scanning.
+                </p>
+                
+                <!-- <div class="guidelines">
+                    <div class="guideline-box">
+                        <div class="guideline-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Verify Sources</h3>
+                        <p>Always check the origin of QR codes and scanning requests. If something seems suspicious, avoid interaction.</p>
+                    </div>
+                    
+                    <div class="guideline-box">
+                        <div class="guideline-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Inspect Carefully</h3>
+                        <p>Look for signs of tampering or unusual placement of scanning codes before engaging with them.</p>
+                    </div>
+                   
+                    <div class="guideline-box">
+                        <div class="guideline-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h3>Ask Questions</h3>
+                        <p>When in doubt, ask for clarification about what you're scanning and why it's necessary.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>Security is a shared responsibility. Stay vigilant and protect your digital presence.</p>
+            <div class="security-badge">
+                <i class="fas fa-lock"></i>
+                <span>SECURITY ALERT: ACTIVE</span>
+            </div>
+        </footer>
+    </div> -->
+
+    <script>
+        // Add subtle animation to the main warning message
+        document.addEventListener('DOMContentLoaded', function() {
+            const warningMessage = document.querySelector('.warning-message');
+            
+            // Create a typing effect for the warning message
+            const originalText = warningMessage.textContent;
+            warningMessage.textContent = '';
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < originalText.length) {
+                    warningMessage.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 30);
+                }
+            }
+            
+            // Start the typing effect after a short delay
+            setTimeout(typeWriter, 500);
+            
+            // Add a subtle color shift to the background
+            let hue = 220;
+            setInterval(() => {
+                hue = (hue + 0.1) % 360;
+                document.body.style.background = `linear-gradient(135deg, #0c0c0c 0%, hsl(${hue}, 50%, 15%) 50%, hsl(${hue + 20}, 50%, 20%) 100%)`;
+            }, 100);
+        });
+    </script>
+</body>
+</html>
